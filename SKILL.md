@@ -79,12 +79,14 @@ node "$SKILL_ROOT/scripts/audit.mjs" design-dna.json --out quality-report.json
 node "$SKILL_ROOT/scripts/export-tokens.mjs" design-dna.json --format css --out tokens.css
 node "$SKILL_ROOT/scripts/export-tokens.mjs" design-dna.json --format dtcg --out tokens.json
 node "$SKILL_ROOT/scripts/report.mjs" design-dna.json --out report.html
+node "$SKILL_ROOT/scripts/design-md.mjs" design-dna.json --out DESIGN.md
 ~~~
 
 - Audit checks explicitly identified text/background against WCAG minimum contrast (4.5:1 body; 3:1 large); it is **not** a full WCAG compliance test.
 - RTL prompts for Arabic text and directional icon review; the CLI cannot prove rendered RTL layout or touch target sizing.
 - Complex effects need a reduced-motion fallback. Accessibility checks must never be faked.
 - Export preserves semantic roles where known; DTCG 2025.10 color values use sRGB color object values, not arbitrary strings.
+- design-md.mjs writes an agent-readable DESIGN.md (colors, type, spacing, shape, motion, contrast note and a "Never do this" list). When the user has no DNA profile yet, start them from templates/DESIGN.md instead.
 - The optional original verify.mjs checks **palette fidelity only**, not layout or functional quality.
 
 ## 4. Apply & compare — create without copying

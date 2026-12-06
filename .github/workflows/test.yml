@@ -17,3 +17,4 @@ jobs:
       - run: node scripts/export-tokens.mjs examples/sample-dna.json --format dtcg --out /tmp/tokens.json
       - run: node scripts/export-tokens.mjs examples/sample-dna.json --format css --out /tmp/tokens.css
       - run: node scripts/report.mjs examples/sample-dna.json --out /tmp/design-report.html
+      - run: node scripts/design-md.mjs examples/sample-dna.json --out /tmp/DESIGN.md

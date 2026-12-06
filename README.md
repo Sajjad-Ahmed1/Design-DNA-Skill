@@ -20,6 +20,7 @@ An enhanced, open-source agent skill for extracting design language from screens
 | **Design drift comparison** | Not a dedicated CLI | **New: compare reference profiles** |
 | **Shareable local HTML report** | Not a dedicated CLI | **New: offline report generator** |
 | **Evidence and confidence** | Mixed inferred/measured | **New: explicit source-quality warnings** |
+| **AI-ready DESIGN.md** | Not included | **New: DESIGN.md generator + free template** |
 | **Test coverage** | Palette script tests | **New: quality pipeline tests + CI** |
 
 These are specific additions, **not a claim that the entire project or all upstream code was authored here**. Screenshot-only geometry, font identity and motion are *estimates* until verified from a live DOM or source.
@@ -64,6 +65,9 @@ node scripts/compare-dna.mjs examples/sample-dna.json examples/sample-dna.json
 # Generate a standalone offline presentation of the palette and warnings
 node scripts/report.mjs examples/sample-dna.json --out design-report.html
 
+# Turn a DNA profile into DESIGN.md rules for Claude, Cursor or Codex
+node scripts/design-md.mjs examples/sample-dna.json --out DESIGN.md
+
 # OPTIONAL: measure exact dominant palette of a screenshot
 node scripts/measure-colors.mjs screenshot.png > measured-colors.json
 
@@ -71,13 +75,21 @@ node scripts/measure-colors.mjs screenshot.png > measured-colors.json
 node scripts/verify.mjs implementation.png measured-colors.json
 ~~~
 
+## DESIGN.md: stop AI output from looking generic
+
+AI tools produce the same purple-gradient, glass-card, centered-hero page when they get no design rules. A `DESIGN.md` file at the root of your project gives them those rules.
+
+- **Free template:** [templates/DESIGN.md](templates/DESIGN.md). Fill it in and tell your agent: *"Read DESIGN.md and follow it on every screen."*
+- **Filled example:** [examples/qahwat-baghdad.DESIGN.md](examples/qahwat-baghdad.DESIGN.md), a fictional Arabic RTL coffee brand.
+- **Generator:** `node scripts/design-md.mjs design-dna.json --out DESIGN.md` builds one from an extracted DNA profile, with a contrast note and an anti-generic "Never do this" list. Add your own rules under `sajjad_extensions.never`.
+
 ## Workflow
 
 1. **Capture.** Provide a screenshot, image, or webpage. If a webpage cannot be browsed, request a screenshot; never pretend it was inspected.
 2. **Extract.** Measure screenshot colors with the included scripts (when available). For geometry, typography, motion and visual effects, mark unverified claims as estimates.
 3. **Enrich.** Produce the three original dimensions: design system, qualitative style, and visual effects. Add optional SAJJAD extensions: text color, direction, evidence and accessibility review.
 4. **Audit.** Run the quality check and correct high-contrast errors; do not claim a full WCAG certification based on screenshots.
-5. **Export.** Generate CSS variables or DTCG tokens to move styles into a new project.
+5. **Export.** Generate CSS variables, DTCG tokens or a DESIGN.md file to move styles into a new project or hand them to an AI agent.
 6. **Create.** Build an *original* page matching the visual principles, not the original brand, content, layout or protected imagery.
 7. **Compare.** Check variation using the compare tool, verify measured colors with the upstream verifier, and iterate.
 
