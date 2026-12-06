@@ -31,7 +31,7 @@ npm install --prefix scripts
 إذا تسوي مواقع بالـAI وتطلع كلها نفس الشكل (gradient بنفسجي، كروت زجاج، hero بالنص)، فالسبب إن الـAI ما عنده قواعد تصميم. الحل ملف `DESIGN.md` تحطه بجذر مشروعك.
 
 - **القالب:** [templates/DESIGN.md](templates/DESIGN.md). عبّيه بألوانك وخطك والمسافات وشنو ممنوع، وبعدها قول للـAI: «اقرأ DESIGN.md والتزم بيه بكل شاشة».
-- **مثال معبّى:** [examples/qahwat-baghdad.DESIGN.md](examples/qahwat-baghdad.DESIGN.md)، نفس الموقع اللي يطلع بالريل.
+- **مثال معبّى:** [examples/margin.DESIGN.md](examples/margin.DESIGN.md)، نفس الموقع اللي يطلع بالريل.
 - **توليد تلقائي من DNA:**
 
 ~~~bash
