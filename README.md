@@ -80,7 +80,7 @@ node scripts/verify.mjs implementation.png measured-colors.json
 AI tools produce the same purple-gradient, glass-card, centered-hero page when they get no design rules. A `DESIGN.md` file at the root of your project gives them those rules.
 
 - **Free template:** [templates/DESIGN.md](templates/DESIGN.md). Fill it in and tell your agent: *"Read DESIGN.md and follow it on every screen."*
-- **Filled example:** [examples/margin.DESIGN.md](examples/margin.DESIGN.md), a fictional note-taking app (the site shown in the reel).
+- **Filled example:** [examples/halden.DESIGN.md](examples/halden.DESIGN.md), a fictional interiors studio (the site shown in the reel).
 - **Generator:** `node scripts/design-md.mjs design-dna.json --out DESIGN.md` builds one from an extracted DNA profile, with a contrast note and an anti-generic "Never do this" list. Add your own rules under `sajjad_extensions.never`.
 
 ## Workflow
